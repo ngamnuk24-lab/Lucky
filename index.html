@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c91f25">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ธูปเสี่ยงโชค">
+<meta name="description" content="แอปทำนายฝันและจุดธูปเสี่ยงโชคเพื่อความบันเทิง">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>ธูปเสี่ยงโชค – ทำนายฝัน เลขมงคล</title>
+<style>
+:root{--red:#d92329;--red2:#b91f24;--gold:#c59a5b;--cream:#f5e4c9;--ink:#4a2922;--muted:#8c7467;--paper:#fffaf3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f3ee;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.top{background:linear-gradient(135deg,#e72b30,#bd171e);color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 17px;text-align:center;box-shadow:0 3px 12px #7d171733}
+.topline{display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:auto}.top h1{font-size:22px;margin:3px 0;font-weight:800}.top p{font-size:12px;margin:2px 0 0;color:#ffe1d6}
+.info{border:1px solid #ffffff88;background:#ffffff16;color:white;border-radius:50%;width:32px;height:32px;font-size:17px}
+.tabs{display:flex;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0000000d}.tabs button{flex:1;border:0;background:none;padding:14px 4px;color:#8b7770;font-size:14px;border-bottom:3px solid transparent}.tabs button.active{color:var(--red);font-weight:800;border-color:var(--red)}
+main{max-width:720px;margin:auto;padding:16px 14px 28px}.panel{display:none}.panel.active{display:block}
+.hero{background:linear-gradient(145deg,#f8e7cd,#d9b58a);border-radius:18px;overflow:hidden;text-align:center;padding:20px 15px 12px;position:relative;min-height:390px;box-shadow:0 5px 18px #8a59301b}
+.eyebrow{font-size:13px;color:#8a5a40;letter-spacing:.4px}.hero h2{font-size:26px;line-height:1.25;margin:8px 0;color:#784033}.hero .sub{margin:0;color:#765b4c;font-size:14px}
+.sacred-stage{height:250px;display:flex;align-items:center;justify-content:center;position:relative;margin-top:6px}
+.pot{width:250px;height:205px;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.pot svg{width:100%;height:100%;filter:drop-shadow(0 10px 7px #79503355)}
+.smoke{position:absolute;left:50%;top:2px;width:12px;height:100px;transform:translateX(-50%);opacity:0;pointer-events:none}
+.smoke:before,.smoke:after{content:"";position:absolute;bottom:0;left:0;width:12px;height:65px;border-left:3px solid #fff9;border-radius:50%;filter:blur(2px);animation:smoke 2.3s ease-in-out infinite}
+.smoke:after{left:12px;height:48px;animation-delay:.7s}
+@keyframes smoke{0%{transform:translate(0,20px) scale(.6);opacity:0}25%{opacity:.7}100%{transform:translate(16px,-75px) scale(1.7);opacity:0}}
+.incense{position:absolute;left:50%;top:19px;width:5px;height:95px;background:linear-gradient(90deg,#8c4b2d,#e5b77d,#7a3928);border-radius:4px;transform:translateX(-50%) rotate(4deg);transform-origin:bottom;opacity:0}
+.incense.lit{opacity:1;animation:flame 1s ease-in-out infinite alternate}
+@keyframes flame{from{filter:drop-shadow(0 0 2px #ff8a35)}to{filter:drop-shadow(0 0 10px #ff4b13)}}
+.flame{position:absolute;top:8px;left:50%;width:12px;height:18px;background:radial-gradient(ellipse at 50% 70%,#fff7a0 0 20%,#ff9b26 45%,#f03c18 75%,transparent 78%);border-radius:60% 40% 60% 40%;transform:translateX(-50%) rotate(8deg);opacity:0}
+.flame.on{opacity:1;animation:flicker .18s infinite alternate}
+@keyframes flicker{to{transform:translateX(-50%) rotate(-8deg) scale(.85)}}
+.state{min-height:22px;color:#8a5b42;font-size:13px;margin-top:2px}
+.card{background:white;border:1px solid #eee3d8;border-radius:16px;padding:17px;margin:14px 0;box-shadow:0 4px 15px #50301a0a}
+.card h3{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+textarea{width:100%;min-height:100px;border:1px solid #dfd4cb;border-radius:12px;padding:12px;resize:vertical;background:#fffdfb;outline:none;color:var(--ink)}
+textarea:focus,input:focus{border-color:var(--red);box-shadow:0 0 0 3px #d9232914}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:14px 12px;font-weight:800}.primary{background:var(--red);color:white;box-shadow:0 4px 10px #d9232930}.secondary{background:#fff3ed;color:var(--red);border:1px solid #f0c9c4}
+.wide{width:100%;margin-top:10px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choice{border:1px solid #ddd;border-radius:13px;background:white;padding:10px 4px;color:#57443d;min-height:100px}.choice.selected{border:2px solid var(--red);background:#fff3f3;color:var(--red);font-weight:800}.choice .emoji{display:block;font-size:30px;margin-bottom:6px}.choice small{display:block;font-size:11px;color:#98847b;margin-top:3px}
+.results{display:none;background:linear-gradient(145deg,#fff8e9,#f4dfbf);border:1px solid #e8cda6;border-radius:16px;padding:17px;margin-top:14px;text-align:center}.results.show{display:block;animation:appear .65s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.result-label{font-size:13px;color:#8a6247}.number-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:8px 0 14px}.number-box{background:#fff;border:1px solid #e3c69b;border-radius:12px;padding:9px 13px;min-width:82px;box-shadow:0 3px 8px #75441a12}.number-box strong{display:block;font-size:27px;letter-spacing:2px;color:#b52126}.number-box span{font-size:11px;color:#8a6c58}
+.history-item{border-bottom:1px solid #eee5dd;padding:12px 0;display:flex;gap:12px;align-items:center;justify-content:space-between}.history-item:last-child{border:0}.history-item strong{color:#b52126;font-size:18px;letter-spacing:1px}.history-item small{display:block;color:#927e73;font-size:11px}.del{border:0;background:#fff0ef;color:#bd2929;border-radius:9px;padding:7px 10px}
+.empty{text-align:center;color:#9b8980;padding:25px 5px}.empty .emoji{font-size:35px;display:block;margin-bottom:7px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee5df;padding:11px 14px calc(11px + env(safe-area-inset-bottom));z-index:8}.bottom .btn{display:block;max-width:690px;margin:auto;width:100%;font-size:17px;padding:15px}
+.notice{font-size:11px;color:#9a8980;text-align:center;line-height:1.55;margin:16px 8px}
+.modal{position:fixed;inset:0;background:#2c1712a6;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modal.show{display:flex}.modalbox{background:#fffaf5;border-radius:18px;padding:22px;max-width:390px;width:100%;line-height:1.65}.modalbox h3{margin-top:0}
+@media(min-width:600px){main{padding-top:22px}.hero{min-height:440px}.sacred-stage{height:285px}.pot{width:280px;height:230px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topline"><span style="width:32px"></span><div><h1>ธูปเสี่ยงโชค</h1><p>ทำนายฝัน • จุดธูป • เลขมงคล</p></div><button class="info" id="infoBtn" aria-label="ข้อมูล">i</button></div></header>
+<nav class="tabs">
+<button class="active" data-tab="home">จุดธูป</button><button data-tab="dream">ทำนายฝัน</button><button data-tab="history">ประวัติ</button>
+</nav>
+<main>
+<section class="panel active" id="home">
+<div class="hero">
+<div class="eyebrow">ตั้งจิตอธิษฐาน</div><h2 id="deityTitle">หนึ่งดอก หนึ่งความหวัง</h2><p class="sub" id="deitySub">ตั้งจิตให้สงบ แล้วรับเลขมงคล</p>
+<div class="sacred-stage">
+<div class="smoke" id="smoke"></div><div class="incense" id="incense"></div><div class="flame" id="flame"></div>
+<div class="pot">
+<svg viewBox="0 0 260 210" role="img" aria-label="กระถางธูป">
+<ellipse cx="130" cy="191" rx="83" ry="12" fill="#8f583a" opacity=".28"/>
+<path d="M39 78 Q130 56 221 78 L205 169 Q198 195 130 197 Q62 195 55 169Z" fill="#b85d38" stroke="#873f2b" stroke-width="4"/>
+<ellipse cx="130" cy="80" rx="93" ry="27" fill="#d77b4e" stroke="#91452e" stroke-width="5"/>
+<ellipse cx="130" cy="78" rx="78" ry="18" fill="#d8c4a4"/>
+<g fill="#f4e6cd"><circle cx="78" cy="76" r="3"/><circle cx="98" cy="68" r="3"/><circle cx="121" cy="80" r="3"/><circle cx="144" cy="70" r="3"/><circle cx="168" cy="79" r="3"/><circle cx="190" cy="72" r="3"/><circle cx="108" cy="86" r="2"/><circle cx="154" cy="87" r="2"/></g>
+<path d="M42 91 Q130 116 218 91" fill="none" stroke="#e9bd38" stroke-width="6"/><path d="M43 99 Q130 123 217 99" fill="none" stroke="#16804e" stroke-width="6"/><path d="M43 107 Q130 130 217 107" fill="none" stroke="#d92b2c" stroke-width="6"/>
+<path d="M201 104 Q222 117 225 143 L210 151 Q204 129 190 119Z" fill="#d92329"/><path d="M210 108 Q237 120 240 144 L226 150 Q218 128 199 118Z" fill="#e3b33a"/><path d="M195 108 Q214 121 214 146 L202 153 Q196 128 184 120Z" fill="#19784d"/>
+<ellipse cx="130" cy="170" rx="57" ry="8" fill="#8c432d" opacity=".22"/><path d="M84 190 Q130 205 176 190" fill="none" stroke="#d77b4e" stroke-width="9" stroke-linecap="round"/>
+</svg></div>
+</div><div class="state" id="status">ธูปพร้อมจุด • เลือกสิ่งศักดิ์สิทธิ์ได้ด้านล่าง</div>
+</div>
+<div class="card"><h3>เลือกสิ่งศักดิ์สิทธิ์ประจำธูป</h3><p class="muted">ระบบจะสุ่มองค์สิ่งศักดิ์สิทธิ์ให้ใหม่ทุกครั้งที่เริ่มจุดธูป</p>
+<div class="choices" id="deityChoices">
+<button class="choice selected" data-deity="random"><span class="emoji">✨</span>สุ่มให้ฉัน<small>เปลี่ยนทุกครั้ง</small></button>
+<button class="choice" data-deity="naga"><span class="emoji">🐉</span>พญานาค<small>บารมีและโชคลาภ</small></button>
+<button class="choice" data-deity="ganesha"><span class="emoji">🐘</span>พระพิฆเนศ<small>ความสำเร็จ</small></button>
+<button class="choice" data-deity="tao"><span class="emoji">🛡️</span>ท้าวเวสสุวรรณ<small>คุ้มครอง</small></button>
+<button class="choice" data-deity="lakshmi"><span class="emoji">🪷</span>พระแม่ลักษมี<small>ความมั่งคั่ง</small></button>
+<button class="choice" data-deity="buddha"><span class="emoji">🙏</span>พระพุทธรูป<small>ความสงบ</small></button>
+</div></div>
+<div class="card"><h3>ความฝัน (ไม่บังคับ)</h3><textarea id="homeDream" placeholder="เช่น ฝันเห็นงูใหญ่สีทอง หรือฝันว่าได้เดินทาง..."></textarea><p class="muted">เว้นว่างได้ หากต้องการจุดธูปเสี่ยงโชคทันที</p><button class="btn primary wide" id="lightBtn">🕯️ จุดธูปตอนนี้</button></div>
+<div class="results" id="results"><div class="result-label">ธูปติดแล้ว • เลขมงคลประจำดอกนี้</div><h2 style="margin:5px 0 0" id="resultDeity">พญานาค</h2><div class="number-row"><div class="number-box"><strong id="num2">--</strong><span>เลข 2 ตัว</span></div><div class="number-box"><strong id="num3">---</strong><span>เลข 3 ตัว</span></div><div class="number-box"><strong id="num4">----</strong><span>เลข 4 ตัว</span></div></div><p class="muted" id="dreamMeaning"></p><button class="btn secondary" id="shareBtn">แชร์ผลเลข</button> <button class="btn secondary" id="againBtn">จุดธูปอีกดอก</button></div>
+<p class="notice">ใช้เพื่อความบันเทิงและความเชื่อส่วนบุคคลเท่านั้น เลขที่แสดงเป็นการสุ่ม ไม่สามารถรับประกันโชคลาภหรือผลรางวัลได้</p>
+</section>
+<section class="panel" id="dream">
+<div class="card"><h3>บันทึกความฝันของคุณ</h3><p class="muted">เล่าความฝันที่จำได้ ระบบจะช่วยเชื่อมโยงคำสำคัญเป็นแนวทางเลขมงคลเพื่อความบันเทิง</p><textarea id="dreamInput" placeholder="คืนนี้ฉันฝันว่า..."></textarea><button class="btn primary wide" id="dreamBtn">🔮 ทำนายฝันและจุดธูป</button></div>
+<div class="card"><h3>ตัวอย่างคำสำคัญในความฝัน</h3><p class="muted">งู • น้ำ • เด็ก • บ้าน • รถ • เงิน • พระ • สัตว์ • การเดินทาง • ทอง</p></div>
+<div class="results" id="dreamResult"><div class="result-label">แนวทางจากความฝันของคุณ</div><h2 id="dreamHeading">ความฝันของคุณ</h2><p id="dreamInterpret" style="line-height:1.7"></p><div class="number-row"><div class="number-box"><strong id="d2">--</strong><span>เลข 2 ตัว</span></div><div class="number-box"><strong id="d3">---</strong><span>เลข 3 ตัว</span></div><div class="number-box"><strong id="d4">----</strong><span>เลข 4 ตัว</span></div></div><button class="btn primary wide" id="dreamIncense">🕯️ จุดธูปยืนยันเลข</button></div>
+</section>
+<section class="panel" id="history"><div class="card"><h3>ประวัติการจุดธูปและทำนายฝัน</h3><div id="historyList"><div class="empty"><span class="emoji">🪔</span>ยังไม่มีประวัติ<br>ลองจุดธูปดอกแรกของคุณ</div></div><button class="btn secondary wide" id="clearHistory">ล้างประวัติทั้งหมด</button></div></section>
+</main>
+<div class="bottom"><button class="btn primary" id="bottomLight">🕯️ จุดธูปเสี่ยงโชค</button></div>
+<div class="modal" id="infoModal"><div class="modalbox"><h3>เกี่ยวกับแอป</h3><p>ธูปเสี่ยงโชคเป็นแอปเพื่อความบันเทิงและความเชื่อส่วนบุคคล สามารถบันทึกความฝัน จุดธูปจำลอง และเก็บประวัติเลขไว้ในอุปกรณ์ของคุณ</p><p>ไม่มีการเชื่อมต่อบริการเสี่ยงโชคหรือจำหน่ายสลาก โปรดใช้วิจารณญาณ</p><button class="btn primary wide" id="closeInfo">เข้าใจแล้ว</button></div></div>
+<script>
+const deities=[
+ {id:"naga",name:"องค์พญานาค",sub:"บารมี ความอุดมสมบูรณ์ และโชคลาภ",emoji:"🐉"},
+ {id:"ganesha",name:"พระพิฆเนศ",sub:"ปัญญา ความสำเร็จ และการเริ่มต้นใหม่",emoji:"🐘"},
+ {id:"tao",name:"ท้าวเวสสุวรรณ",sub:"การคุ้มครองและความมั่นคง",emoji:"🛡️"},
+ {id:"lakshmi",name:"พระแม่ลักษมี",sub:"ความมั่งคั่งและความอุดมสมบูรณ์",emoji:"🪷"},
+ {id:"buddha",name:"พระพุทธรูป",sub:"สติ ความสงบ และความเป็นสิริมงคล",emoji:"🙏"}
+];
+let selected="random",lastResult=null, dreamForNext="";
+const $=id=>document.getElementById(id);
+function switchTab(tab){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===tab));$("bottomLight").style.display=tab==="history"?"none":"block";window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.deity;document.querySelectorAll(".choice").forEach(x=>x.classList.toggle("selected",x===b));}));
+function rand(n){return Math.floor(Math.random()*n)}
+function numbers(){let n2=String(rand(100)).padStart(2,"0"),n3=String(rand(1000)).padStart(3,"0"),n4=String(rand(10000)).padStart(4,"0");return {n2,n3,n4}}
+function chooseDeity(){return selected==="random"?deities[rand(deities.length)]:deities.find(d=>d.id===selected)}
+function setIncense(on){$("incense").classList.toggle("lit",on);$("flame").classList.toggle("on",on);$("smoke").style.opacity=on?"1":"0"}
+function interpretDream(s){let t=s.toLowerCase(),hits=[];const map=[["งู","งูหรือพญานาค"],["น้ำ","น้ำหรือแม่น้ำ"],["เด็ก","เด็กหรือทารก"],["บ้าน","บ้านหรือที่อยู่อาศัย"],["รถ","รถหรือการเดินทาง"],["เงิน","เงินหรือทรัพย์สิน"],["ทอง","ทองหรือเครื่องประดับ"],["พระ","พระหรือสิ่งศักดิ์สิทธิ์"],["ปลา","ปลาและสัตว์น้ำ"],["หมา","สุนัข"],["แมว","แมว"],["ช้าง","ช้าง"],["บิน","การบินหรือการลอยตัว"],["ตาย","การจากลาและการเปลี่ยนแปลง"],["แต่งงาน","งานมงคล"]];map.forEach(([k,v])=>{if(t.includes(k))hits.push(v)});return hits.length?"คำสำคัญที่พบ: "+hits.join(" • ")+ " ลองใช้ความฝันนี้เป็นจุดเริ่มต้นในการทบทวนความรู้สึกและความทรงจำของคุณ":"ความฝันมีรายละเอียดเฉพาะตัว ลองจดสิ่งที่จำได้ไว้ และใช้เลขที่สุ่มเป็นแนวทางเพื่อความบันเทิง"}
+function saveHistory(item){let a=JSON.parse(localStorage.getItem("thuHistory")||"[]");a.unshift(item);a=a.slice(0,50);localStorage.setItem("thuHistory",JSON.stringify(a));renderHistory()}
+function showNumbers(nums,deity,dream){$("num2").textContent=nums.n2;$("num3").textContent=nums.n3;$("num4").textContent=nums.n4;$("resultDeity").textContent=deity.name;$("dreamMeaning").textContent=dream?interpretDream(dream):"จุดธูปเสี่ยงโชคโดยไม่ได้ระบุความฝัน";$("results").classList.add("show");lastResult={...nums,deity:deity.name,dream};saveHistory({ ...lastResult,date:new Date().toLocaleString("th-TH")});}
+let busy=false;
+function lightIncense(dream=""){if(busy)return;busy=true;$("results").classList.remove("show");const deity=chooseDeity();$("deityTitle").textContent=deity.emoji+" "+deity.name;$("deitySub").textContent=deity.sub;$("status").textContent="กำลังตั้งจิตอธิษฐาน...";setIncense(false);$("lightBtn").disabled=true;$("lightBtn").textContent="กำลังจุดธูป...";setTimeout(()=>{setIncense(true);$("status").textContent="ธูปกำลังติด... โปรดรอสักครู่";},500);setTimeout(()=>{setIncense(false);$("status").textContent="ธูปติดแล้ว ขอให้มีความสุขและสมหวัง";showNumbers(numbers(),deity,dream);$("lightBtn").disabled=false;$("lightBtn").textContent="🕯️ จุดธูปตอนนี้";busy=false;},4200)}
+$("lightBtn").onclick=()=>lightIncense($("homeDream").value.trim());
+$("bottomLight").onclick=()=>{switchTab("home");lightIncense($("homeDream").value.trim())};
+$("againBtn").onclick=()=>lightIncense($("homeDream").value.trim());
+$("shareBtn").onclick=async()=>{if(!lastResult)return;let txt=`ธูปเสี่ยงโชค\n${lastResult.deity}\nเลข 2 ตัว ${lastResult.n2} | 3 ตัว ${lastResult.n3} | 4 ตัว ${lastResult.n4}\nเพื่อความบันเทิงเท่านั้น`;if(navigator.share){try{await navigator.share({title:"ผลเลขธูปเสี่ยงโชค",text:txt})}catch(e){}}else{await navigator.clipboard?.writeText(txt);alert("คัดลอกผลเลขแล้ว")}};
+$("dreamBtn").onclick=()=>{let s=$("dreamInput").value.trim();if(!s){alert("กรุณากรอกความฝันก่อนทำนาย");return}dreamForNext=s;let n=numbers();$("dreamHeading").textContent="ความฝัน: "+s.slice(0,48)+(s.length>48?"…":"");$("dreamInterpret").textContent=interpretDream(s);$("d2").textContent=n.n2;$("d3").textContent=n.n3;$("d4").textContent=n.n4;$("dreamResult").classList.add("show");lastResult={...n,dream:s,deity:"แนวทางจากความฝัน"};saveHistory({...lastResult,date:new Date().toLocaleString("th-TH")});};
+$("dreamIncense").onclick=()=>{switchTab("home");$("homeDream").value=dreamForNext;lightIncense(dreamForNext)};
+function renderHistory(){let a=JSON.parse(localStorage.getItem("thuHistory")||"[]"),el=$("historyList");if(!a.length){el.innerHTML='<div class="empty"><span class="emoji">🪔</span>ยังไม่มีประวัติ<br>ลองจุดธูปดอกแรกของคุณ</div>';return}el.innerHTML=a.map((x,i)=>`<div class="history-item"><div><b>${escapeHtml(x.deity||"เลขมงคล")}</b><small>${escapeHtml(x.date||"")}${x.dream?" • "+escapeHtml(x.dream.slice(0,45)):""}</small><strong>${x.n2} · ${x.n3} · ${x.n4}</strong></div><button class="del" data-del="${i}">ลบ</button></div>`).join("");el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{let a=JSON.parse(localStorage.getItem("thuHistory")||"[]");a.splice(+b.dataset.del,1);localStorage.setItem("thuHistory",JSON.stringify(a));renderHistory()})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("clearHistory").onclick=()=>{if(confirm("ต้องการล้างประวัติทั้งหมดหรือไม่?")){localStorage.removeItem("thuHistory");renderHistory()}};
+$("infoBtn").onclick=()=>$("infoModal").classList.add("show");$("closeInfo").onclick=()=>$("infoModal").classList.remove("show");$("infoModal").onclick=e=>{if(e.target===$("infoModal"))$("infoModal").classList.remove("show")};
+renderHistory();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
